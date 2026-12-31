@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b7c86"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Kaça Patlar Batum</title>
+<meta name="claude:search" content="Türkçe Batum gezi rehberi ve bütçe hesaplayıcı prototipi. Gezilecek yerler, yemekler, restoranlar, alışveriş ve 1-3 günlük rotalar; defter görünümlü kaça patlar hesabı.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0;padding-top:env(safe-area-inset-top,0px)}</style>
+<style>
+/* Telefon uygulaması: üstte başlık, ortada liste veya defter, altta sekmeler */
+:root{--bg:#eef6f6;--card:#fff;--fg:#10333d;--mute:#557077;--sea:#0b7c86;--on:#fff;--sun:#ffc531;--line:#cfe3e4;--ink:#1d3f8f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1f25;--card:#123039;--fg:#e8f4f4;--mute:#9bbabf;--sea:#2bb3bd;--on:#04232a;--line:#21464f;--ink:#a9c4ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1f25;--card:#123039;--fg:#e8f4f4;--mute:#9bbabf;--sea:#2bb3bd;--on:#04232a;--line:#21464f;--ink:#a9c4ff;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 Nunito,system-ui,sans-serif}
+.wrap{max-width:560px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 96px}
+h1{font:800 34px/1 "Baloo 2",sans-serif;margin:0;color:var(--sea)}h1 span{background:var(--sun);color:#10333d;padding:0 8px;border-radius:6px;display:inline-block;rotate:-2deg}
+h2{font:800 22px "Baloo 2",sans-serif;margin:18px 0 8px}
+p{margin:4px 0}.mute{color:var(--mute);font-size:13px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.row>*{min-width:0}
+.price{font-weight:800;color:var(--sea);white-space:nowrap}
+a{color:var(--sea);font-weight:800}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:110px;min-width:0;border:0;background:none;color:var(--mute);font:800 12px Nunito,sans-serif;padding:6px 0;border-radius:10px;cursor:pointer}
+nav button b{display:block;font-size:20px}nav button[aria-selected=true]{background:var(--sea);color:var(--on)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun)}
+.ctl{display:flex;gap:10px;margin-bottom:12px}.ctl>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.ctl button{width:34px;height:34px;border-radius:50%;border:0;background:var(--sea);color:var(--on);font-size:20px;cursor:pointer}
+.ctl output{display:inline-block;min-width:36px;font:800 22px "Baloo 2",sans-serif}
+.defter{background:var(--card) repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);border:1px solid var(--line);border-radius:6px 14px 14px 6px;border-left:10px solid var(--sea);padding:0 14px;font:700 22px/34px Caveat,cursive;color:var(--ink)}
+.defter .row span:last-child{white-space:nowrap}.total{font-size:30px;text-decoration:underline double}
+</style>
+</head><body>
+<div class="wrap">
+<h1><span>Kaça Patlar?</span> Batum</h1>
+<p class="mute">İlk prototip. Fiyatlar tahmini, Aralık 2026. 1 lari ≈ 20 TL.</p>
+<main id="v"></main>
+</div>
+<nav id="n" role="tablist"></nav>
+<script>
+const map=q=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q+' Batumi')}">Haritada aç ↗</a>`;
+const card=([t,d,p,q])=>`<div class="item"><div class="row"><b>${t}</b><span class="price">${p||''}</span></div><p class="mute">${d}</p>${q?map(q):''}</div>`;
+const sec=(h,a)=>`<h2>${h}</h2>`+a.map(card).join('');
+const V={
+yer:['📍','Gez',()=>sec('Gezilecek yerler',[
+['Ali ve Nino heykeli','Figürler yaklaşık 10 dakikalık turda kavuşur.','Ücretsiz','Ali and Nino statue'],
+['Argo teleferiği','Şehre ve denize tepeden bak. Gidiş-dönüş.','~780 TL','Argo cable car'],
+['Botanik Bahçesi','Deniz manzaralı yürüyüş. Yarım gün ayır.','~500 TL','Batumi Botanical Garden'],
+['Batum Bulvarı','Sahil boyu yürüyüş ve bisiklet.','Ücretsiz','Batumi Boulevard'],
+['Gonio Kalesi','Sınır yolunda eski bir Roma kalesi. Ücretini gitmeden kontrol et.','','Gonio Apsaros Fortress']])],
+ye:['🍽️','Ye iç',()=>sec('Ne yenir, ne içilir',[
+['Acara haçapurisi','Kayık şeklinde, peynirli, yumurtalı ve tereyağlı pide.'],
+['Hinkali','Sulu Gürcü mantısı. Önce suyunu iç.'],
+['Mtsvadi','Şişte ızgara et.'],['Lobiani','Fasulyeli pide.'],
+['Saperavi şarabı','Gürcistan\'ın koyu kırmızı şarabı.']])+sec('Nerede yenir',[
+['Retro','Acara haçapurisi ve hinkali. Tayaishvili Sk. 10','','Retro restaurant'],
+['Laguna','Haçapuri, farklı boylarda. Gorgiladze Sk. 18','','Laguna khachapuri Gorgiladze'],
+['Shemoikhede Genatsvale','Hinkali ve Acara haçapurisi. Zhordania Sk. 8','','Shemoikhede Genatsvale'],
+['Tavaduri','Mtsvadi ve hinkali.','','Tavaduri restaurant'],
+['Acharuli Khachapuri House','Odun fırınında haçapuri. 26 May Sk. 39','','Acharuli Khachapuri House']])],
+al:['🛍️','Al',()=>sec('Ne alınır',[
+['Churchkhela','İpe dizili cevizli tatlı.'],['Gürcü şarabı','Türkiye\'ye girişte %22 altı içki sınırı 2 litre.'],
+['Baharat','Hmeli suneli ve Svan tuzu.'],['El yapımı seramik','Küçük dükkanlarda bak.']])+sec('Nereden alınır',[
+['Merkez Pazarı','Yerel ürün ve baharat.','','Central Market'],
+['Butik şarap dükkanları','Şişe seçerken tadım sor.','','wine shop']])+'<div class="item"><b>Dikkat:</b> et ve süt ürünlerini (Gürcü peyniri dahil) Türkiye\'ye sokmak yasak.</div>'],
+rota:['🗺️','Rota',()=>sec('1 günün varsa',[['Sahil günü','Bulvar → Ali ve Nino → Argo teleferiği → akşam haçapuri.']])+
+sec('2 gün',[['1. gün','Sahil günü rotası.'],['2. gün','Botanik Bahçesi → tekne turu → şarapla akşam yemeği.']])+
+sec('3 gün',[['1 ve 2. gün','2 günlük rota.'],['3. gün','Bisiklet → Merkez Pazarı → hediyelik → dönüşte Gonio Kalesi.']])],
+hesap:['📒','Kaça?',()=>`<h2>Bize kaça patlar?</h2><div class="ctl">${step('p','Kişi')}${step('d','Gün')}</div>${defter()}<p class="mute">Oda iki kişilik, taksi dört kişilik sayılır. Sınır kapısına kadar olan yol dahil değil. Çıkış harcını (1.590 TL) ve güncel fiyatları gitmeden kontrol et.</p>`]
+};
+let S={p:1,d:3},tab='hesap';
+try{S={...S,...JSON.parse(localStorage.kp||'{}')}}catch(e){}
+function step(k,l){return `<div><div class="mute">${l}</div><button data-k="${k}" data-s="-1" aria-label="${l} azalt">−</button> <output>${S[k]}</output> <button data-k="${k}" data-s="1" aria-label="${l} artır">+</button></div>`}
+function defter(){const{p,d}=S,f=n=>Math.round(n).toLocaleString('tr-TR');
+const L=[['Çıkış harcı',1590*p],['Sigorta',1070*p],[`Otel (${d-1} gece)`,2200*(d-1)*Math.ceil(p/2)],['Yeme içme',1400*d*p],['Gezi ve aktivite',Math.round(1880*d/3)*p],['Hediyelik',800*p],['Ulaşım',(1200+Math.round(1000*d/3))*Math.ceil(p/4)]];
+const t=L.reduce((a,x)=>a+x[1],0);
+return `<div class="defter">${L.map(x=>`<div class="row"><span>${x[0]}</span><span>${f(x[1])}</span></div>`).join('')}<div class="row total"><span>TOPLAM</span><span>${f(t)} TL</span></div><div class="row"><span>Kişi başı</span><span>${f(t/p)} TL</span></div></div>`}
+function draw(){v.innerHTML=V[tab][2]();n.innerHTML=Object.entries(V).map(([k,x])=>`<button role="tab" data-t="${k}" aria-selected="${k==tab}"><b>${x[0]}</b>${x[1]}</button>`).join('')}
+n.onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;draw();scrollTo(0,0)}};
+v.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;S[k]=Math.min(k=='p'?10:7,Math.max(1,S[k]+ +b.dataset.s));try{localStorage.kp=JSON.stringify(S)}catch(e){}draw()};
+draw();
+</script>
+
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+<script data-goatcounter="https://kacapatlar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>addEventListener('load',()=>{if((matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'uygulama-olarak-acildi',title:'Ana ekrandan açıldı',event:true})})</script>
+</body></html>
