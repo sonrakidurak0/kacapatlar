@@ -1,6 +1,6 @@
 {
  "id": "./",
- "name": "Kaça Patlar Batum",
+ "name": "Kaça Patlar",
  "short_name": "Kaça Patlar",
  "lang": "tr",
  "start_url": "./",
@@ -9,7 +9,7 @@
  "orientation": "portrait",
  "background_color": "#eef6f6",
  "theme_color": "#0b7c86",
- "description": "Batum gezi rehberi ve bütçe hesaplayıcı",
+ "description": "Gezi rehberi ve bütçe hesaplayıcı",
  "icons": [
   {
    "src": "icon-192.png",
