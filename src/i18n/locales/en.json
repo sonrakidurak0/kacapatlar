@@ -1,0 +1,4 @@
+{
+  "app": { "title": "Cost Estimator", "estimateTotal": "Estimated Total" },
+  "actions": { "changeLanguage": "Change Language" }
+}
