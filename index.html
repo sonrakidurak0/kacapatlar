@@ -42,6 +42,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .city.soon{opacity:.75;cursor:default;border-style:dashed}
 .back{display:block;margin-top:10px;border:0;background:var(--card);color:var(--sea);border-radius:10px;padding:8px 14px;font:800 15px Nunito,sans-serif;cursor:pointer}
 nav[hidden]{display:none}.rates{background:var(--card);border-radius:10px;padding:8px}
+.seg{display:flex;gap:6px;margin:10px 0}.seg button{flex:1;min-width:0;border:2px solid var(--sea);background:var(--card);color:var(--fg);border-radius:10px;padding:9px 4px;font:800 13px Nunito,sans-serif;cursor:pointer}.seg button[aria-pressed=true]{background:var(--sea);color:var(--on)}
+.leg{border-top:1px solid var(--line);padding:8px 0 2px}.dayh{display:block;font:800 19px "Baloo 2",sans-serif;color:var(--sea);margin-bottom:6px}
+form.item{display:flex;flex-wrap:wrap;gap:8px}form input,form select{min-width:0;flex:1 1 40%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:16px Nunito,sans-serif}form input[name=w]{flex-basis:100%}.go{flex:1 1 100%;border:0;border-radius:10px;padding:11px;background:var(--sea);color:var(--on);font:800 15px Nunito,sans-serif}.rm{border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer;padding:4px 8px}
 header{background:var(--card);border-radius:14px;padding:12px;opacity:.95}
 main h2{background:var(--card);border-radius:10px;padding:2px 12px;display:inline-block}
 .defter+.mute{background:var(--card);border-radius:10px;padding:10px;margin-top:10px}
@@ -73,9 +76,9 @@ try{useRates(JSON.parse(localStorage.kpr))}catch(e){}
 const num=tl=>Math.round(tl*RATE[CUR]).toLocaleString({tr:'tr-TR',en:'en-US',ru:'ru-RU',ar:'ar-EG-u-nu-latn',de:'de-DE',fr:'fr-FR'}[L9]);
 const money=tl=>`<bdi>${num(tl)} ${SYM[CUR]}</bdi>`;
 // Listed prices stay as written; add the value in the chosen currency
-function price(p){if(!p)return '';const usd=p.includes('$'),tl=p.includes('TL');let s=t_(p);
-if((usd&&CUR!=='USD')||(tl&&CUR!=='TRY')){const n=(p.match(/\d[\d.]*/g)||[]).map(x=>+x.replace(/\./g,''));
-if(n.length)s+=`<br><small class="mute">≈ ${n.map(x=>money(usd?x/RATE.USD:x)).join(' / ')}</small>`}return s}
+function price(p){if(!p)return '';const usd=p.includes('$'),tl=p.includes('TL'),eg=p.includes('EGP');let s=`<bdi>${t_(p)}</bdi>`;
+if((usd&&CUR!=='USD')||(tl&&CUR!=='TRY')||(eg&&CUR!=='EGP')){const n=(p.match(/\d[\d.]*/g)||[]).map(x=>+x.replace(/\./g,''));
+if(n.length)s+=`<br><small class="mute">≈ ${n.map(x=>money(usd?x/RATE.USD:eg?x/RATE.EGP:x)).join(' / ')}</small>`}return s}
 const map=q=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q+' Sharm El Sheikh')}">${t_('Haritada aç')} ↗</a>`;
 const card=([t,d,p,q])=>`<div class="item"><div class="row"><b>${t_(t)}</b><span class="price">${price(p)}</span></div><p class="mute">${t_(d)}</p>${q?map(q):''}</div>`;
 const sec=(h,a)=>`<h2>${t_(h)}</h2>`+a.map(card).join('');
@@ -87,7 +90,7 @@ const T=[
 const wa=t=>`<a class="wa" data-t="${t}" target="_blank" rel="noopener" href="https://wa.me/905312085742?text=${encodeURIComponent(t_('Merhaba, Kaça Patlar uygulamasından yazıyorum. Tur: ')+t_(t))}">${t_("WhatsApp'tan yaz")} ↗</a>`;
 document.addEventListener('click',e=>{const a=e.target.closest('.wa');if(a&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'whatsapp-sharmking-'+a.dataset.t,event:true})});
 const V={
-yer:['📍','Gez',()=>`<div class="item"><b>🗺️ ${t_('Çevrimdışı harita')}</b><p class="mute">${t_("İnternetin varken indir: Google Haritalar'ı aç, Sharm El Sheikh ara, profil resmine bas, Çevrimdışı haritalar, Kendi haritanı seç, İndir.")}</p>${map('')}</div>`+sec('Gezilecek yerler',[
+yer:['📍','Gez',()=>airport()+`<div class="item"><b>🗺️ ${t_('Çevrimdışı harita')}</b><p class="mute">${t_("İnternetin varken indir: Google Haritalar'ı aç, Sharm El Sheikh ara, profil resmine bas, Çevrimdışı haritalar, Kendi haritanı seç, İndir.")}</p>${map('')}</div>`+sec('Gezilecek yerler',[
 ['Ras Muhammed','Mercan resifleri ve şnorkel için tekne turu.','30 $','Ras Mohammed National Park'],
 ['Tiran Adası','Tam gün tekne ve şnorkel turu.','~2.000 TL','Tiran Island boat trip'],
 ['Çöl safarisi','ATV ile 2-3 saatlik tur.','19 $','quad safari'],
@@ -95,7 +98,7 @@ yer:['📍','Gez',()=>`<div class="item"><b>🗺️ ${t_('Çevrimdışı harita'
 ['Sahaba Camii','Old Market\'ın simge camisi.','Ücretsiz','Al Sahaba Mosque'],
 ['Farsha Café','Denize bakan teraslı, meşhur kafe.','','Farsha Cafe'],
 ['Naama Bay','Akşam yürüyüşü, kafeler ve su sporları.','Ücretsiz','Naama Bay'],
-['SOHO Square','Işıklı meydan, restoran ve eğlence.','','SOHO Square']])],
+['SOHO Square','Işıklı meydan, restoran ve eğlence.','','SOHO Square']])+photos()],
 tur:['🎟️','Turlar',()=>`<h2>Sharm King Adam</h2><div class="item"><b>${t_("Anlaşmalı firma · Reklam")}</b><p class="mute">${t_("Türkçe hizmet veren tur firması. Fiyatlar kişi başı, 2027'de de geçerli. Rezervasyondan önce yerin uygunluğunu sor.")}</p>${wa('turlar')}</div>`+
 T.map(([t,p,d,i])=>`<div class="item"><div class="row"><b>${t_(t)}</b><span class="price">${price(p)}</span></div><p class="mute">${t_(d)}</p>${i?`<img src="${i}" alt="${t_(t)} ${t_('afişi')}" style="width:100%;border-radius:8px;margin:6px 0">`:''}${wa(t)}</div>`).join('')],
 ye:['🍽️','Ye iç',()=>`<h2>${t_('Şu yemekleri burada ye')}</h2>`+[
@@ -109,24 +112,107 @@ al:['🛍️','Al',()=>sec('Alışveriş yerleri',[
 ['OneStop Market','Hediyelik ve günlük ihtiyaç. Old Market yanında.','','OneStop Market Shopping Mall'],
 ['By Hand','El yapımı Mısır ürünleri. Old Market saat kulesi meydanı.','','By Hand store Old Market'],
 ['Old Market','Baharat ve hediyelik. Pazarlık et, birkaç dükkanda fiyat sor.','','Old Market']])+sec('Ne alınır',[['Baharat ve karkade',''],['Papirüs','Sahtesi çok, güvendiğin yerden al.'],['Doğal yağlar','Almadan kokla ve fiyat sor.'],['El yapımı ürünler','Cam, seramik ve dekor.']])+`<div class="item"><b>${t_('Dikkat:')}</b> ${t_('mercan ve deniz kabuğu toplayıp ülkeden çıkarmak yasak.')}</div>`],
-rota:['🗺️','Rota',()=>sec('2 gün',[['1. gün','Ras Muhammed turu → akşam Old Market.'],['2. gün','Çöl safarisi → Farsha Café.']])+
-sec('3 gün',[['1 ve 2. gün','2 günlük rota.'],['3. gün','Dahab turu.']])+
-sec('4 gün',[['1-3. gün','3 günlük rota.'],['4. gün','SOHO Square ve serbest gün.']])],
-hesap:['📒','Kaça?',()=>`<h2>${t_('Bize kaça patlar?')}</h2><div class="ctl">${step('p','Kişi')}${step('d','Gün')}</div>${defter()}<p class="mute">${t_("İstanbul'dan gidiş dönüş. Oda iki, taksi dört kişilik sayılır. Uçak, otel, vize, tur ve harç tutarı gitmeden kontrol edilmeli. Sina'da kısa kalışta vize ücretsiz olabilir; hesaba 30 $ eklendi.")}</p><div class="item">${t_('Yeni şehirler yakında.')}</div>`]
+rota:['🗺️','Rota',()=>route()],
+hesap:['📒','Kaça?',()=>seg('data-mode',[['calc',x.calc],['log',x.log]],mode)+(mode=='log'?ledger():`<h2>${t_('Bize kaça patlar?')}</h2>${seg('data-k2',[[0,x.eco],[1,x.mid],[2,x.lux]],S.k)}<div class="ctl">${step('p','Kişi')}${step('d','Gün')}</div>${defter()}<p class="mute">${t_("İstanbul'dan gidiş dönüş. Oda iki, taksi dört kişilik sayılır. Uçak, otel, vize, tur ve harç tutarı gitmeden kontrol edilmeli. Sina'da kısa kalışta vize ücretsiz olabilir; hesaba 30 $ eklendi.")}</p><div class="item">${t_('Yeni şehirler yakında.')}</div>`)]
 };
-let S={p:1,d:4},tab='hesap';
+let S={p:1,d:4,k:1},tab='hesap';
 try{S={...S,...JSON.parse(localStorage.kps||'{}')}}catch(e){}
 function step(k,l){return `<div><div class="mute">${t_(l)}</div><button data-k="${k}" data-s="-1" aria-label="${t_(l)} ${t_('azalt')}">−</button> <output>${S[k]}</output> <button data-k="${k}" data-s="1" aria-label="${t_(l)} ${t_('artır')}">+</button></div>`}
-function items(p,d){return [['Uçak (gidiş dönüş)',8000*p],['Çıkış harcı',1598*p],['Vize',1560*p],['Sigorta',800*p],[`${t_('Otel')} (${d-1} ${t_('gece')})`,3900*(d-1)*Math.ceil(p/2)],['Yeme içme',1200*d*p],['Turlar',[2808,3848,3848][Math.min(d,4)-2]*p],['Hediyelik',1500*p],['İnternet hattı',520*p],['Ulaşım',(1040+400*(d-1))*Math.ceil(p/4)]]}
+function items(p,d,k=1){const H=[1800,3900,13800][k],F=[500,1200,2500][k],G=[750,1500,3000][k];return [['Uçak (gidiş dönüş)',8000*p],['Çıkış harcı',1598*p],['Vize',1560*p],['Sigorta',800*p],[`${t_('Otel')} (${d-1} ${t_('gece')})`,H*(d-1)*Math.ceil(p/2)],['Yeme içme',F*d*p],['Turlar',tourUSD(d)*52*p],['Hediyelik',G*p],['İnternet hattı',520*p],['Ulaşım',(1040+400*(d-1))*Math.ceil(p/4)]]}
 const sum=a=>a.reduce((s,x)=>s+x[1],0);
-function defter(){const{p,d}=S,L=items(p,d),t=sum(L);
+function defter(){const{p,d,k}=S,L=items(p,d,k),t=sum(L);
 return `<div class="defter">${L.map(x=>`<div class="row"><span>${t_(x[0])}</span><span>${num(x[1])}</span></div>`).join('')}<div class="row total"><span>${t_('TOPLAM')}</span><span>${money(t)}</span></div><div class="row"><span>${t_('Kişi başı')}</span><span>${money(t/p)}</span></div></div>`}
+// ---- Yeni bölümler: her satır [tr,en,ru,ar,de,fr] ----
+const W=(...a)=>{D[a[0]]=a.slice(1);return a[0]};
+const x={
+eco:W('Ekonomik','Budget','Эконом','اقتصادي','Günstig','Économique'),
+mid:W('Orta','Mid-range','Средний','متوسط','Mittel','Moyen'),
+lux:W('Lüks','Luxury','Люкс','فاخر','Luxus','Luxe'),
+calc:W('Hesap','Estimate','Расчёт','الحساب','Rechner','Estimation'),
+log:W('Harcama defteri','Expense log','Мои расходы','دفتر المصروفات','Ausgabenbuch','Carnet de dépenses'),
+budget:W('Bütçe','Budget','Бюджет','الميزانية','Budget','Budget'),
+spent:W('Harcanan','Spent','Потрачено','المصروف','Ausgegeben','Dépensé'),
+left:W('Kalan','Left','Осталось','المتبقي','Übrig','Reste'),
+amount:W('Tutar','Amount','Сумма','المبلغ','Betrag','Montant'),
+what:W('Ne aldın?','What for?','На что?','على ماذا؟','Wofür?','Pour quoi ?'),
+add:W('Ekle','Add','Добавить','إضافة','Hinzufügen','Ajouter'),
+del:W('Sil','Delete','Удалить','حذف','Löschen','Supprimer'),
+empty:W('Henüz harcama yok.','No expenses yet.','Пока нет расходов.','لا توجد مصروفات بعد.','Noch keine Ausgaben.','Aucune dépense pour le moment.'),
+local:W('Bütçe, oradaki yemek, tur, ulaşım, internet ve hediyelik toplamıdır. Kayıtlar yalnızca bu telefonda durur.','The budget covers food, tours, transport, data and souvenirs there. Entries are stored only on this phone.','Бюджет: еда, туры, транспорт, интернет и сувениры на месте. Записи хранятся только на этом телефоне.','تشمل الميزانية الطعام والرحلات والمواصلات والإنترنت والهدايا. تُحفظ البيانات على هذا الهاتف فقط.','Das Budget umfasst Essen, Touren, Transport, Internet und Souvenirs vor Ort. Einträge bleiben nur auf diesem Handy.','Le budget couvre repas, excursions, transport, internet et souvenirs sur place. Les données restent sur ce téléphone.'),
+air:W('Havalimanından otele','From the airport to your hotel','Из аэропорта в отель','من المطار إلى الفندق','Vom Flughafen zum Hotel',"De l'aéroport à l'hôtel"),
+transfer:W('Önceden transfer (1-3 kişi)','Pre-booked transfer (1–3 people)','Заказанный трансфер (1–3 чел.)','توصيل محجوز مسبقًا (1-3 أشخاص)','Vorab gebuchter Transfer (1–3 Pers.)','Transfert réservé (1 à 3 pers.)'),
+transferD:W('Şoför karşılar. Gece inişinde en rahatı.','A driver meets you. Easiest for night arrivals.','Водитель встречает. Удобнее всего ночью.','السائق يستقبلك. الأسهل عند الوصول ليلًا.','Fahrer holt dich ab. Bei Nachtankunft am einfachsten.','Un chauffeur vous attend. Idéal la nuit.'),
+taxi:W('Taksi','Taxi','Такси','تاكسي','Taxi','Taxi'),
+taxiD:W('Taksimetre çoğunlukla açılmaz; binmeden fiyatı ve para birimini konuş.','Meters are rarely used; agree price and currency before getting in.','Счётчик обычно не включают: договоритесь о цене и валюте заранее.','غالبًا لا يُستخدم العداد، اتفق على السعر والعملة قبل الركوب.','Taxameter meist aus: Preis und Währung vorher klären.','Le compteur est rarement utilisé : fixez prix et devise avant de monter.'),
+indrive:W('inDrive uygulaması','inDrive app','Приложение inDrive','تطبيق inDrive','inDrive-App','Application inDrive'),
+indriveD:W('Fiyatı sen teklif edersin. Gitmeden telefonuna kur.','You offer the fare. Install it before you travel.','Цену предлагаете вы. Установите до поездки.','أنت تعرض السعر. ثبّته قبل السفر.','Du bietest den Preis. Vor der Reise installieren.','Vous proposez le prix. Installez-la avant le départ.'),
+photo:W('Fotoğraf noktaları','Photo spots','Места для фото','أماكن التصوير','Fotospots','Spots photo'),
+p1:W('Gün batımında, caminin ışıkları yanınca.','At sunset, when the mosque lights come on.','На закате, когда зажигается подсветка.','وقت الغروب عند إضاءة المسجد.','Bei Sonnenuntergang, wenn die Lichter angehen.',"Au coucher du soleil, quand la mosquée s'illumine."),
+p2:W('Gün batımından bir saat önce git, teras dolmadan yer kap.','Arrive an hour before sunset to get a terrace seat.','Приходите за час до заката, чтобы занять место.','احضر قبل الغروب بساعة لتحجز مكانًا.','Eine Stunde vor Sonnenuntergang kommen.','Arrivez une heure avant le coucher du soleil.'),
+p3:W('Turda seyir noktasında, öğlen deniz rengi en canlı.','At the tour viewpoint; the sea colour is brightest at midday.','На смотровой точке тура; в полдень море ярче всего.','من نقطة المشاهدة في الرحلة، لون البحر أجمل ظهرًا.','Am Aussichtspunkt der Tour; mittags leuchtet das Meer.','Au point de vue de l’excursion ; couleurs vives à midi.'),
+p4:W('Akşam, ışıklar yanınca.','In the evening with the lights on.','Вечером, с подсветкой.','مساءً مع الأضواء.','Abends mit Beleuchtung.','Le soir, avec les lumières.'),
+p5:W('Akşam, fenerli dükkanların önünde.','Evening, in front of the lantern shops.','Вечером у лавок с фонарями.','مساءً أمام محلات الفوانيس.','Abends vor den Laternenläden.','Le soir, devant les boutiques de lanternes.'),
+warn:W('İnsanları çekmeden önce izin iste. Drone getirme: Mısır\'da izinsiz yasak.','Ask before photographing people. Leave your drone at home: banned in Egypt without a permit.','Спрашивайте разрешение перед съёмкой людей. Дрон без разрешения в Египте запрещён.','استأذن قبل تصوير الناس. الطائرات المسيّرة ممنوعة في مصر بدون تصريح.','Frag, bevor du Menschen fotografierst. Drohnen sind ohne Genehmigung verboten.','Demandez avant de photographier quelqu’un. Drones interdits sans autorisation.'),
+rt:W('Gün gün rota','Day-by-day route','Маршрут по дням','البرنامج يومًا بيوم','Route Tag für Tag','Itinéraire jour par jour'),
+rtNote:W('Uçuş saatine göre ilk ve son günü kaydır. Ücretler Naama Bay civarı için yaklaşık.','Adjust first and last day to your flight. Fares are approximate, around Naama Bay.','Сдвиньте первый и последний день под рейс. Цены примерные, район Наама-Бей.','عدّل اليوم الأول والأخير حسب رحلتك. الأسعار تقريبية في منطقة خليج نعمة.','Ersten und letzten Tag an den Flug anpassen. Preise ungefähr, Raum Naama Bay.','Adaptez le premier et le dernier jour à votre vol. Tarifs approximatifs, secteur Naama Bay.'),
+dayW:W('gün','day','день','اليوم','Tag','Jour'),
+morn:W('Sabah','Morning','Утро','صباحًا','Morgens','Matin'),
+noon:W('Öğleden sonra','Afternoon','Днём','بعد الظهر','Nachmittags','Après-midi'),
+eve:W('Akşam','Evening','Вечер','مساءً','Abends','Soir'),
+all:W('Tüm gün','All day','Весь день','طوال اليوم','Ganzer Tag','Toute la journée'),
+night:W('Gece','Night','Ночь','ليلًا','Nachts','Nuit'),
+arrive:W('Varış, otele geçiş ve dinlenme','Arrival, transfer to the hotel, rest','Прилёт, дорога в отель, отдых','الوصول والذهاب إلى الفندق والراحة','Ankunft, Fahrt zum Hotel, Pause','Arrivée, trajet vers l’hôtel, repos'),
+om:W('Sahaba Camii ve Old Market\'ta akşam yemeği','Al Sahaba Mosque and dinner at Old Market','Мечеть Ас-Сахаба и ужин на Старом рынке','مسجد الصحابة وعشاء في السوق القديم','Al-Sahaba-Moschee und Essen im Old Market','Mosquée Al-Sahaba et dîner au vieux marché'),
+ras:W('Ras Muhammed tekne turu ve şnorkel','Ras Mohammed boat trip and snorkelling','Морская прогулка в Рас-Мохаммед, снорклинг','رحلة رأس محمد البحرية والسنوركل','Bootstour Ras Mohammed mit Schnorcheln','Bateau à Ras Mohammed et snorkeling'),
+dive:W('Dalış yaparsan uçuştan en az 18 saat önce olsun.','If you dive, leave at least 18 hours before your flight.','После дайвинга до рейса должно пройти не менее 18 часов.','إذا غصت فاترك 18 ساعة على الأقل قبل الطيران.','Nach dem Tauchen mindestens 18 Stunden bis zum Flug.','Après une plongée, attendez au moins 18 h avant le vol.'),
+beach:W('Otelde deniz keyfi','Beach time at the hotel','Пляж у отеля','وقت على شاطئ الفندق','Strand am Hotel','Plage à l’hôtel'),
+atv:W('ATV safari ve Bedevi gecesi','Quad safari and Bedouin night','Сафари на квадроциклах и бедуинский вечер','سفاري الدراجات وليلة بدوية','Quad-Safari und Beduinenabend','Quad et soirée bédouine'),
+dahab:W('Dahab ve Renkli Kanyon','Dahab and Coloured Canyon','Дахаб и Цветной каньон','دهب والكانيون الملون','Dahab und Bunter Canyon','Dahab et le Canyon coloré'),
+cairo:W('Kahire turu (yol gidiş 7-8 saat). Tam Mısır vizesi gerekir.','Cairo tour (7–8 h each way). Full Egyptian visa needed.','Тур в Каир (7–8 ч в одну сторону). Нужна полная египетская виза.','رحلة القاهرة (7-8 ساعات ذهابًا). تلزم تأشيرة مصرية كاملة.','Kairo-Tour (7–8 Std. pro Strecke). Volles Visum nötig.','Excursion au Caire (7–8 h par trajet). Visa complet requis.'),
+farsha:W('Farsha Café\'de gün batımı','Sunset at Farsha Café','Закат в Farsha Café','الغروب في مقهى فرشة','Sonnenuntergang im Farsha Café','Coucher de soleil au Farsha Café'),
+soho:W('SOHO Square\'de akşam','Evening at SOHO Square','Вечер на SOHO Square','أمسية في سوهو سكوير','Abend am SOHO Square','Soirée à SOHO Square'),
+shop:W('Fix Price Market\'ten hediyelik, Naama Bay yürüyüşü','Souvenirs at Fix Price Market, Naama Bay stroll','Сувениры в Fix Price Market, прогулка по Наама-Бей','هدايا من Fix Price Market وتمشية في خليج نعمة','Souvenirs im Fix Price Market, Bummel in Naama Bay','Souvenirs au Fix Price Market, balade à Naama Bay'),
+back:W('Havalimanına dönüş (uçuştan 3 saat önce)','Back to the airport (3 hours before the flight)','В аэропорт (за 3 часа до рейса)','العودة إلى المطار (قبل الرحلة بـ3 ساعات)','Zum Flughafen (3 Std. vor Abflug)','Retour à l’aéroport (3 h avant le vol)'),
+pickup:W('Tur aracı otelden alır','Tour bus picks you up at the hotel','Трансфер тура из отеля','حافلة الرحلة تأخذك من الفندق','Abholung am Hotel durch die Tour','Prise en charge à l’hôtel'),
+walk:W('Yürü ya da otel servisi','Walk or hotel shuttle','Пешком или шаттл отеля','سيرًا أو بحافلة الفندق','Zu Fuß oder Hotelshuttle','À pied ou navette de l’hôtel'),
+mini:W('Mikrobüs','Microbus','Маршрутка','ميكروباص','Minibus','Minibus'),
+bargain:W('Taksi veya inDrive, fiyatı önceden konuş','Taxi or inDrive, agree the fare first','Такси или inDrive, цена заранее','تاكسي أو inDrive، اتفق على السعر أولًا','Taxi oder inDrive, Preis vorher klären','Taxi ou inDrive, prix à fixer avant')
+};
+// ---- Rota: [zaman, ne, ulaşım, ücret] ----
+const DAYS={
+A:{u:0,s:[[x.noon,x.arrive,x.transfer,'15 $'],[x.eve,x.om,x.taxi,'150–200 EGP'],[x.eve,'',x.mini,'10 EGP']]},
+R:{u:30,s:[[x.all,x.ras,x.pickup,'30 $']],n:x.dive},
+C:{u:19,s:[[x.morn,x.beach,'',''],[x.noon,x.atv,x.pickup,'19 $']]},
+D:{u:20,s:[[x.all,x.dahab,x.pickup,'20 $']]},
+K:{u:48,s:[[x.night,x.cairo,x.pickup,'48 $']]},
+O:{u:0,s:[[x.morn,x.beach,'',''],[x.noon,x.farsha,x.bargain,''],[x.eve,x.soho,x.bargain,'']]},
+Z:{u:0,s:[[x.morn,x.shop,x.walk,''],[x.noon,x.back,x.taxi,'100–250 EGP']]}
+};
+const PLAN={2:'AZ',3:'ARZ',4:'ARCZ',5:'ARCOZ',6:'ARCDOZ',7:'ARCDKOZ'};
+const tourUSD=d=>[...PLAN[d]].reduce((a,k)=>a+DAYS[k].u,0);
+const dayLabel=i=>({tr:`${i}. ${t_(x.dayW)}`,ru:`${i}-й ${t_(x.dayW)}`,de:`${t_(x.dayW)} ${i}`,fr:`${t_(x.dayW)} ${i}`,en:`Day ${i}`,ar:`${t_(x.dayW)} ${i}`})[L9];
+function route(){return `<h2>${t_(x.rt)}</h2><div class="ctl">${step('d','Gün')}</div><div class="item"><p class="mute">${t_(x.rtNote)}</p></div>`+
+[...PLAN[S.d]].map((k,i)=>{const d=DAYS[k];return `<div class="item"><b class="dayh">${dayLabel(i+1)}</b>${d.s.map(([w,what,how,cost])=>`<div class="leg">${what?`<div><small class="mute">${t_(w)}</small><br><b>${t_(what)}</b></div>`:''}${how?`<div class="row"><span class="mute">${how===x.pickup?'🚌':how===x.walk?'🚶':how===x.mini?'🚐':'🚕'} ${t_(how)}</span><span class="price">${price(cost)}</span></div>`:''}</div>`).join('')}${d.n?`<p class="mute">⚠️ ${t_(d.n)}</p>`:''}</div>`}).join('')}
+// ---- Havalimanı ve fotoğraf noktaları ----
+const airport=()=>`<h2>${t_(x.air)}</h2>`+[[x.transfer,x.transferD,'15 $'],[x.taxi,x.taxiD,'100–250 EGP'],[x.indrive,x.indriveD,'']].map(([t,d,p])=>card([t,d,p])).join('');
+const photos=()=>`<h2>${t_(x.photo)}</h2>`+[['Sahaba Camii',x.p1,'Al Sahaba Mosque'],['Farsha Café',x.p2,'Farsha Cafe'],['Ras Muhammed',x.p3,'Ras Mohammed National Park'],['SOHO Square',x.p4,'SOHO Square'],['Old Market',x.p5,'Old Market']].map(([t,d,q])=>card([t,d,'',q])).join('')+`<div class="item"><p class="mute">⚠️ ${t_(x.warn)}</p></div>`;
+// ---- Harcama defteri ----
+let X=[],mode='calc';
+try{const a=JSON.parse(localStorage.kpx);if(Array.isArray(a))X=a.filter(e=>e&&e.a>0&&SYM[e.c])}catch(e){}
+const saveX=()=>{try{localStorage.kpx=JSON.stringify(X)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function ledger(){const budget=items(S.p,S.d,S.k).filter(r=>['Yeme içme','Turlar','Hediyelik','İnternet hattı','Ulaşım'].includes(r[0])).reduce((a,r)=>a+r[1],0);
+const spent=X.reduce((a,e)=>a+e.a/RATE[e.c],0);
+return `<div class="defter"><div class="row"><span>${t_(x.budget)}</span><span>${money(budget)}</span></div><div class="row"><span>${t_(x.spent)}</span><span>${money(spent)}</span></div><div class="row total"><span>${t_(x.left)}</span><span>${money(budget-spent)}</span></div></div>
+<form id="f" class="item"><input name="a" type="number" min="0.01" step="any" required inputmode="decimal" placeholder="${t_(x.amount)}" aria-label="${t_(x.amount)}"><select name="c" aria-label="${t_('Para birimi')}">${['EGP',...Object.keys(SYM).filter(k=>k!=='EGP')].map(k=>`<option value="${k}">${SYM[k]}</option>`).join('')}</select><input name="w" maxlength="40" placeholder="${t_(x.what)}" aria-label="${t_(x.what)}"><button class="go">${t_(x.add)}</button></form>
+${X.map((e,i)=>`<div class="item row"><span>${esc(e.w)}</span><span class="price"><bdi>${e.a} ${SYM[e.c]}</bdi></span><button class="rm" data-rm="${i}" aria-label="${t_(x.del)}">✕</button></div>`).reverse().join('')||`<div class="item"><p class="mute">${t_(x.empty)}</p></div>`}<div class="item"><p class="mute">${t_(x.local)}</p></div>`}
+const seg=(attr,list,on)=>`<div class="seg">${list.map(([v,l])=>`<button ${attr}="${v}" aria-pressed="${v==on}">${t_(l)}</button>`).join('')}</div>`;
 let city=null,Q='';
 const CITIES=[{id:'sharm',n:'Şarm',c:'Mısır',f:'ar',img:'bg1.jpg',k:'sharm el sheikh şarm şeyh шарм شرم charm'},
 {id:'batum',n:'Batum',c:'Gürcistan',f:'ge',img:'',k:'batum batumi batoumi батуми باتومي'}];
 const norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 function cards(){const q=norm(Q.trim()),a=CITIES.filter(c=>norm(c.k+' '+t_(c.n)+' '+t_(c.c)).includes(q));
-return a.map(c=>c.img?`<button class="city" data-city="${c.id}"><img src="${c.img}" alt=""><span><b>${t_(c.n)}</b> · ${t_(c.c)}<br><small>${t_('1 kişi, 4 gün')} ≈ ${money(sum(items(1,4)))}</small></span></button>`
+return a.map(c=>c.img?`<button class="city" data-city="${c.id}"><img src="${c.img}" alt=""><span><b>${t_(c.n)}</b> · ${t_(c.c)}<br><small>${t_('1 kişi, 4 gün')} ≈ ${money(sum(items(1,4,1)))}</small></span></button>`
 :`<div class="city soon"><span><b>${t_(c.n)}</b> · ${t_(c.c)}<br><small>${t_('Yakında')}</small></span></div>`).join('')||`<div class="item">${t_('Bu isimde şehir henüz yok.')}</div>`}
 function draw(){
 v.innerHTML=city?`<button class="back" data-home="1">‹ ${t_('Şehirler')}</button>`+V[tab][2]()
@@ -141,14 +227,18 @@ title.textContent=city?t_('Şarm'):'';intro.textContent=city?t_('İlk şehir: Ş
 lg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L9))}
 lg.onclick=e=>{const b=e.target.closest('button');if(!b)return;L9=b.dataset.l;try{localStorage.kpl=L9}catch(e){}draw()};
 n.onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;draw();scrollTo(0,0)}};
+v.addEventListener('submit',e=>{e.preventDefault();const f=e.target,a=+f.a.value;if(!(a>0))return;X.push({a,c:f.c.value,w:f.w.value.trim()});saveX();draw()});
 cur.onchange=()=>{CUR=cur.value;try{localStorage.kpc=CUR}catch(e){}draw()};
 v.onclick=e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.city){city=b.dataset.city;tab='hesap';history.pushState(1,'');draw();scrollTo(0,0);return}
 if(b.dataset.home){history.back();return}
+if(b.dataset.mode){mode=b.dataset.mode;draw();return}
+if(b.dataset.k2!==undefined){S.k=+b.dataset.k2;try{localStorage.kps=JSON.stringify(S)}catch(e){}draw();return}
+if(b.dataset.rm!==undefined){X.splice(+b.dataset.rm,1);saveX();draw();return}
 const k=b.dataset.k;if(!k)return;S[k]=Math.min(k=='p'?10:7,Math.max(k=='p'?1:2,S[k]+ +b.dataset.s));try{localStorage.kps=JSON.stringify(S)}catch(e){}draw()};
 addEventListener('popstate',()=>{city=null;draw();scrollTo(0,0)});
 draw();
-fetch('https://open.er-api.com/v6/latest/TRY').then(r=>r.json()).then(r=>{if(useRates(r)){try{localStorage.kpr=JSON.stringify(r)}catch(e){}const a=document.activeElement;if(!a||a.id!=='q')draw()}}).catch(()=>{});
+fetch('https://open.er-api.com/v6/latest/TRY').then(r=>r.json()).then(r=>{if(useRates(r)){try{localStorage.kpr=JSON.stringify(r)}catch(e){}const a=document.activeElement;if(!a||a.tagName!=='INPUT')draw()}}).catch(()=>{});
 </script>
 
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
