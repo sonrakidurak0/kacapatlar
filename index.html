@@ -29,10 +29,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .ctl output{display:inline-block;min-width:36px;font:800 22px "Baloo 2",sans-serif}
 .defter{background:var(--card) repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);border:1px solid var(--line);border-radius:6px 14px 14px 6px;border-left:10px solid var(--sea);padding:0 14px;font:700 22px/34px Caveat,cursive;color:var(--ink)}
 .defter .row span:last-child{white-space:nowrap}.total{font-size:30px;text-decoration:underline double}
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}.bg img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;animation:bg 30s infinite}
-.bg::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:.38}
-@keyframes bg{0%{opacity:0;transform:scale(1)}4%,16%{opacity:1}21%,100%{opacity:0;transform:scale(1.08)}}
-@media (prefers-reduced-motion:reduce){.bg img{animation:none}.bg img:first-child{opacity:1}}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,#0a1c33,#0f4c5c 60%,#c8863a)}.bg img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 1.6s,transform 7s linear}.bg img.on{opacity:1;transform:scale(1.08)}
+.bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,36,.5),rgba(6,18,36,.15) 45%,rgba(6,18,36,.65))}
+@media (prefers-reduced-motion:reduce){.bg img{transition:none;transform:none}.bg img.on{transform:none}}
 #lg{display:flex;gap:6px;justify-content:flex-end;margin-bottom:10px;direction:ltr}#lg button{flex:0 1 44px;min-width:0;border:2px solid transparent;background:none;border-radius:8px;padding:3px;cursor:pointer}#lg svg{display:block;width:100%;border-radius:4px;box-shadow:0 0 0 1px var(--line)}#lg button[aria-pressed=true]{border-color:var(--sea)}h1 i{font-style:normal}
 [dir=rtl] .defter{border-left-width:1px;border-right:10px solid var(--sea);border-radius:14px 6px 6px 14px}
 #cur{margin-top:8px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:800 14px Nunito,sans-serif}
@@ -52,12 +51,12 @@ main h2{background:var(--card);border-radius:10px;padding:2px 12px;display:inlin
 .wa{display:inline-block;background:#1f9d55;color:#fff;border-radius:10px;padding:8px 14px;margin-top:6px;text-decoration:none}
 </style>
 </head><body>
-<div class="bg" aria-hidden="true"><img src="bg1.jpg" alt="" style="animation-delay:0s"><img src="bg2.jpg" alt="" style="animation-delay:5s"><img src="bg3.jpg" alt="" style="animation-delay:10s"><img src="bg4.jpg" alt="" style="animation-delay:15s"><img src="bg5.jpg" alt="" style="animation-delay:20s"><img src="bg6.jpg" alt="" style="animation-delay:25s"></div>
+<div class="bg" aria-hidden="true"></div>
 <div class="wrap">
 <header><div id="lg" role="group" aria-label="Dil / Language / Язык"><button data-l="tr" lang="tr" aria-label="Türkçe" title="Türkçe"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#e30a17" d="M0 0h30v20H0z"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.3" cy="10" r="4" fill="#e30a17"/><path fill="#fff" d="M15 10l5.2-1.7-3.2 4.4V7.3l3.2 4.4z"/></svg></button><button data-l="en" lang="en" aria-label="English" title="English"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" stroke-width="1.6" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg></button><button data-l="ru" lang="ru" aria-label="Русский" title="Русский"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v7H0z"/><path fill="#0039a6" d="M0 6.67h30v6.66H0z"/><path fill="#d52b1e" d="M0 13.33h30V20H0z"/></svg></button><button data-l="ar" lang="ar" aria-label="العربية" title="العربية"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#ce1126" d="M0 0h30v7H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#000" d="M0 13.33h30V20H0z"/><path fill="#c09300" d="M15 7.4l2.2 1.4-1 3.8h-2.4l-1-3.8z"/></svg></button><button data-l="de" lang="de" aria-label="Deutsch" title="Deutsch"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.67h30v6.66H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></svg></button><button data-l="fr" lang="fr" aria-label="Français" title="Français"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#002654" d="M0 0h10v20H0z"/><path fill="#ce1126" d="M20 0h10v20H20z"/></svg></button></div><h1><span dir="ltr">Kaça Patlar?</span> <i id="title"></i></h1>
 <p class="mute" id="intro">İlk şehir: Şarm El Şeyh. Fiyatlar tahmini, Aralık 2026. 1 $ ≈ 52 TL.</p><select id="cur"><option value="TRY">TL ₺</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="RUB">RUB ₽</option><option value="EGP">EGP</option><option value="SAR">SAR</option><option value="AED">AED</option></select></header>
 <main id="v"></main>
-<p class="mute rates"><span id="rd"></span><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p>
+<p class="mute rates"><span id="rd"></span><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a> · <a href="https://unsplash.com" target="_blank" rel="noopener">📷 Unsplash</a></p>
 </div>
 <nav id="n" role="tablist"></nav>
 <script>
@@ -213,8 +212,20 @@ const CITIES=[{id:'sharm',n:'Şarm',c:'Mısır',f:'ar',img:'bg1.jpg',k:'sharm el
 const norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 function cards(){const q=norm(Q.trim()),a=CITIES.filter(c=>norm(c.k+' '+t_(c.n)+' '+t_(c.c)).includes(q));
 return a.map(c=>c.img?`<button class="city" data-city="${c.id}"><img src="${c.img}" alt=""><span><b>${t_(c.n)}</b> · ${t_(c.c)}<br><small>${t_('1 kişi, 4 gün')} ≈ ${money(sum(items(1,4,1)))}</small></span></button>`
-:`<div class="city soon"><span><b>${t_(c.n)}</b> · ${t_(c.c)}<br><small>${t_('Yakında')}</small></span></div>`).join('')||`<div class="item">${t_('Bu isimde şehir henüz yok.')}</div>`}
+:`<div class="city soon"><img src="${BATUM_IMG}" alt="" onerror="this.remove()"><span><b>${t_(c.n)}</b> · ${t_(c.c)}<br><small>${t_('Yakında')}</small></span></div>`).join('')||`<div class="item">${t_('Bu isimde şehir henüz yok.')}</div>`}
+// Arka planlar: Unsplash (ücretsiz lisans)
+const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&h=1600&q=70`;
+const BG={home:['1580502304784-8985b7eb7260','1695415683093-ae5f213ea898','1502602898657-3e91760cbb34','1526481280693-3bfa7568e0f3'].map(U),
+sharm:['1649102994330-09778ea423f5','1665643956022-ee053e925743','1562972661-a704b05a8a05','1578327254130-f16b8e7202aa','1681158077449-77f23f629f0d','1669544553496-252ed4e9573d'].map(U)};
+const BATUM_IMG=U('1643792412669-f7900db4e0c1');
+let bgKey='',bgTimer;
+function background(key){if(key===bgKey)return;bgKey=key;clearInterval(bgTimer);const box=document.querySelector('.bg');
+box.innerHTML=(BG[key]||BG.home).map(u=>`<img src="${u}" alt="">`).join('');
+box.querySelectorAll('img').forEach(i=>i.onerror=()=>i.remove());
+let n=0;const show=()=>{const a=box.querySelectorAll('img');if(a.length)a.forEach((i,j)=>i.classList.toggle('on',j===n%a.length))};
+requestAnimationFrame(show);bgTimer=setInterval(()=>{n++;show()},6000)}
 function draw(){
+background(city||'home');
 v.innerHTML=city?`<button class="back" data-home="1">‹ ${t_('Şehirler')}</button>`+V[tab][2]()
 :`<h2>${t_('Nereye gidiyoruz?')}</h2><input id="q" type="search" autocomplete="off" placeholder="${t_('Şehir adı yaz')}" aria-label="${t_('Şehir adı yaz')}"><div id="list">${cards()}</div>`;
 if(!city){const q=document.getElementById('q');q.value=Q;q.oninput=()=>{Q=q.value;document.getElementById('list').innerHTML=cards()}}
@@ -238,6 +249,7 @@ if(b.dataset.rm!==undefined){X.splice(+b.dataset.rm,1);saveX();draw();return}
 const k=b.dataset.k;if(!k)return;S[k]=Math.min(k=='p'?10:7,Math.max(k=='p'?1:2,S[k]+ +b.dataset.s));try{localStorage.kps=JSON.stringify(S)}catch(e){}draw()};
 addEventListener('popstate',()=>{city=null;draw();scrollTo(0,0)});
 draw();
+if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(()=>setTimeout(()=>[...BG.home,...BG.sharm,BATUM_IMG].forEach(u=>fetch(u,{mode:'no-cors'}).catch(()=>{})),1500));
 fetch('https://open.er-api.com/v6/latest/TRY').then(r=>r.json()).then(r=>{if(useRates(r)){try{localStorage.kpr=JSON.stringify(r)}catch(e){}const a=document.activeElement;if(!a||a.tagName!=='INPUT')draw()}}).catch(()=>{});
 </script>
 
